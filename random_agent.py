@@ -1,7 +1,7 @@
 import gymnasium as gym
 
 env = gym.make("LunarLander-v3", render_mode="human")
-#run 5 times
+#run 20 times
 episode_returns = []
 for i in range(20):
     #reset using the current seed
