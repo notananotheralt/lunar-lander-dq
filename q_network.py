@@ -7,10 +7,13 @@ class QNetwork(nn.Module):
         super().__init__()
 
         self.layers = nn.Sequential(
+            # learn useful state patterns
             nn.Linear(state_size, 128),
+            # nonlinear decision boundaries
             nn.ReLU(),
             nn.Linear(128, 128),
             nn.ReLU(),
+            # one score per action
             nn.Linear(128, action_size)
         )
 
