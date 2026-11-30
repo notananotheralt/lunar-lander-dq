@@ -3,8 +3,8 @@ import torch
 
 
 def select_action(network, state, action_count, epsilon):
-    if random.random() > epsilon:
-        return random.randint(0, action_count)
+    if random.random() < epsilon:
+        return random.randint(0, action_count - 1)
 
     state_tensor = torch.tensor(state, dtype=torch.float32).unsqueeze(0)
 
