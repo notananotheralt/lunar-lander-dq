@@ -15,7 +15,20 @@ A Python demo that recreates the main DQN ideas from Mnih et al. (2015) for Gymn
 - Explored the observation and action spaces
 - Tested the environment physics
 - Created a reproducible random-agent baseline
-- DQN implementation and training are not complete yet
+- Implemented the Q-network, replay buffer, and epsilon-greedy action selection
+- Completed a 200-episode DQN training run and saved the model
+
+## Setup and Run
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python random_agent.py
+python train_agent.py
+```
+
+The random agent prints a 20-episode baseline. The training script prints each episode return and saves `lunar_lander_dqn.pt`.
 
 ## MVP Scope
 
