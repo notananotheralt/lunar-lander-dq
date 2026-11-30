@@ -3,6 +3,7 @@ from torch.nn import functional as F
 
 
 def train_step(network, target_network, optimizer, buffer, batch_size, gamma):
+    # wait for full batch
     if len(buffer) < batch_size:
         return None
 
@@ -15,8 +16,10 @@ def train_step(network, target_network, optimizer, buffer, batch_size, gamma):
     next_states = torch.tensor(next_states, dtype=torch.float32)
     dones = torch.tensor(dones, dtype=torch.float32)
 
+    # pick out the action valz
     current_values = network(states).gather(1, actions).squeeze(1)
 
+    # freeze target calc
     with torch.no_grad():
         next_values = target_network(next_states).max(dim=1).values
         target_values = rewards + gamma * next_values * (1 - dones)
